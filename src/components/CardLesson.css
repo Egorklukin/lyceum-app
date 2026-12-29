@@ -1,5 +1,5 @@
 .lesson-card {
-  background: #fff;
+  background: var(--vkui--color_background_content, #fff);
   border-radius: 16px;
   margin: 0 12px 12px;
   position: relative;
@@ -15,7 +15,7 @@
   bottom: 10px;
   width: 4px;
   border-radius: 2px;
-  background: #3f8ae0;
+  background: var(--vkui--color_background_accent, #3f8ae0);
 }
 
 .lesson-card__body {
@@ -25,7 +25,7 @@
 .lesson-card__top {
   display: flex;
   justify-content: space-between;
-  color: #818c99;
+  color: var(--vkui--color_text_secondary, #818c99);
   font-size: 14px;
 }
 
@@ -33,9 +33,10 @@
   font-size: 21px;
   font-weight: 600;
   margin-top: 4px;
-  color: #000;
+  color: var(--vkui--color_text_primary, #000);
 }
 
+/* Изменённый subject: старое → новое */
 .lesson-card__subject-changed {
   display: inline-flex;
   align-items: center;
@@ -58,13 +59,13 @@
 }
 
 .lesson-card__new-text {
-  color: #000;
+  color: var(--vkui--color_text_primary, #000);
   font-size: 21px;
   font-weight: 600;
 }
 
 .lesson-card__teacher {
-  color: #818c99;
+  color: var(--vkui--color_text_secondary, #818c99);
   font-size: 15px;
   margin-top: 2px;
 }
@@ -75,24 +76,25 @@
   gap: 6px;
   margin-top: 12px;
   padding: 6px 12px;
-  background: #f2f3f5;
+  background: var(--vkui--color_background_secondary, #f2f3f5);
   border-radius: 20px;
   font-size: 15px;
   font-weight: 500;
-  color: #2c2d2e;
+  color: var(--vkui--color_text_primary, #2c2d2e);
 }
 
+/* Изменённый room: старое → новое */
 .lesson-card__room-changed {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   margin-top: 12px;
   padding: 6px 12px;
-  background: #f2f3f5;
+  background: var(--vkui--color_background_secondary, #f2f3f5);
   border-radius: 20px;
   font-size: 15px;
   font-weight: 500;
-  color: #2c2d2e;
+  color: var(--vkui--color_text_primary, #2c2d2e);
 }
 
 .lesson-card__note {
@@ -121,6 +123,7 @@
   white-space: nowrap;
 }
 
+/* Изменённая карточка — акцентная рамка + жёлтая полоска */
 .lesson-card--changed {
   box-shadow:
     0 0 0 1.5px var(--vkui--color_background_accent, #3f8ae0),

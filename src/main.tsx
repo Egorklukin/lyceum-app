@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter, Routes, Route, Navigate } from "react-router";
 import "@vkontakte/vkui/dist/vkui.css";
+import "./main.css";
 import App from "./App.tsx";
 import { AdaptivityProvider, AppRoot, ConfigProvider } from "@vkontakte/vkui";
 import { AuthProvider } from "./utils/auth.tsx";

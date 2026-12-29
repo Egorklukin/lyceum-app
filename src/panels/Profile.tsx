@@ -13,6 +13,7 @@ import { AdminUsers } from "../components/AdminUsers";
 import { AddUser } from "../components/AddUser";
 import { Header } from "../components/Header";
 import { ManualChanges } from "../components/ChangesManual";
+import { TABBAR_SPACING } from "./News";
 
 export function Profile({ id }: { id: string }) {
   const { logout, user } = useAuth();
@@ -20,7 +21,10 @@ export function Profile({ id }: { id: string }) {
   const [changesVersion] = useState(0);
 
   return (
-    <Panel id={id}>
+    <Panel
+      id={id}
+      style={{ background: "var(--vkui--color_background_content)" }}
+    >
       <Header title="Профиль" />
       <PullToRefresh onRefresh={() => setUsersVersion((v) => v + 1)}>
         <Group>
@@ -50,7 +54,7 @@ export function Profile({ id }: { id: string }) {
         )}
 
         {/* отступ именно здесь, вне Group — даёт зазор до таббара */}
-        <Spacing size="4xl" />
+        <Div style={{ paddingBottom: TABBAR_SPACING }} />
       </PullToRefresh>
     </Panel>
   );

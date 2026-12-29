@@ -25,6 +25,7 @@ import {
 import { useLoad } from "../hooks/useLoad";
 import { DayLessons, type ClassSchedule } from "../components/DayLessons";
 import { Header } from "../components/Header";
+import { TABBAR_SPACING } from "./News";
 
 const CLASSES = Array.from({ length: 11 }, (_, i) =>
   ["А", "Б", "В", "Г"].map((l) => `${i + 1}${l}`),
@@ -414,7 +415,7 @@ export function Schedule({ id }: { id: string }) {
           </div>
         )}
 
-        <Div style={{ paddingBottom: 16 }} />
+        <Div style={{ paddingBottom: TABBAR_SPACING }} />
       </PullToRefresh>
     </Panel>
   );

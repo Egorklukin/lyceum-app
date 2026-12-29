@@ -31,7 +31,8 @@ import type { NewsItem } from "../types";
 import { Header as PanelHead } from "../components/Header";
 
 type ChipOption = { value: string; label: string };
-
+export const TABBAR_SPACING =
+  "calc(var(--vkui--size_tabbar_height, 56px) + var(--vkui--safe_area_inset_bottom, 0px) + 16px)";
 const fromOptions = (opts: ChipOption[]): string[] =>
   opts.map((o) => String(o.value ?? o));
 
@@ -278,7 +279,7 @@ export function News({ id }: { id: string }) {
             </Placeholder>
           ))}
 
-        <Div style={{ paddingBottom: 16 }} />
+        <Div style={{ paddingBottom: TABBAR_SPACING }} />
       </PullToRefresh>
     </Panel>
   );
