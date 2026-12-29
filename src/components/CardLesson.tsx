@@ -19,6 +19,8 @@ export function CardLesson({
   changed,
   oldLine,
   oldRoom,
+  manual,
+  note,
 }: {
   day: string;
   number: number;
@@ -29,6 +31,8 @@ export function CardLesson({
   changed?: boolean;
   oldLine?: string;
   oldRoom?: string;
+  manual?: boolean;
+  note?: string;
 }) {
   const bell = bellParts(bellFor(day, number));
 
@@ -40,7 +44,6 @@ export function CardLesson({
       </span>
     ) : null;
 
-  // Рендер subject с учётом изменений: ~~старое~~ → новое
   const renderSubject = () => {
     if (!changed || !oldLine) return subject;
 
@@ -53,9 +56,7 @@ export function CardLesson({
     );
   };
 
-  // Рендер room с учётом изменений
   const renderRoomChanged = () => {
-    // Если oldRoom не передан — значит кабинет не изменился, рендерим как обычно
     if (!changed || !oldRoom || oldRoom === "-") return renderRoom(room ?? "");
     if (!room || room === "-") return renderRoom(room ?? "");
 
@@ -98,6 +99,8 @@ export function CardLesson({
             {teacher && teacher !== "-" && (
               <div className="lesson-card__teacher">{teacher}</div>
             )}
+            {/* ← вот сюда вставляем note */}
+            {manual && note && <div className="lesson-card__note">{note}</div>}
             {renderRoomChanged()}
           </>
         )}

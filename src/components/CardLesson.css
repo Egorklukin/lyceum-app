@@ -36,7 +36,6 @@
   color: #000;
 }
 
-/* Изменённый subject: старое → новое */
 .lesson-card__subject-changed {
   display: inline-flex;
   align-items: center;
@@ -83,7 +82,6 @@
   color: #2c2d2e;
 }
 
-/* Изменённый room: старое → новое */
 .lesson-card__room-changed {
   display: inline-flex;
   align-items: center;
@@ -95,6 +93,13 @@
   font-size: 15px;
   font-weight: 500;
   color: #2c2d2e;
+}
+
+.lesson-card__note {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--vkui--color_text_secondary, #818c99);
+  font-style: italic;
 }
 
 .lesson-card__groups {
@@ -116,6 +121,12 @@
   white-space: nowrap;
 }
 
+.lesson-card--changed {
+  box-shadow:
+    0 0 0 1.5px var(--vkui--color_background_accent, #3f8ae0),
+    0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
 .lesson-card--changed::before {
-  background: var(--vkui--color_background_warning, #ffff00);
+  background: var(--vkui--color_background_warning, #f5a623);
 }

@@ -1,10 +1,12 @@
-import { PanelHeader } from "@vkontakte/vkui";
+import { PanelHeader, ContentBadge } from "@vkontakte/vkui";
 import { CustomSwitch } from "./CustomSwitch";
 import { useWinter } from "../WinterContext";
 import type { ChangeEvent } from "react";
+import { useOffline } from "../OfflineContext";
 
 export function Header({ title }: { title: string }) {
   const { isWinter, setIsWinter } = useWinter();
+  const { isOffline } = useOffline();
 
   return (
     <PanelHeader
@@ -18,6 +20,7 @@ export function Header({ title }: { title: string }) {
       }
     >
       {title}
+      {isOffline && <ContentBadge>Автономная работа</ContentBadge>}
     </PanelHeader>
   );
 }

@@ -15,7 +15,6 @@ import {
   Footnote,
   File as FileUI,
   Search,
-  ChipsSelect,
 } from "@vkontakte/vkui";
 import {
   Icon24Add,
@@ -202,7 +201,7 @@ export function News({ id }: { id: string }) {
 
   return (
     <Panel id={id}>
-      <PanelHead title="" />
+      <PanelHead title="Новости" />
       <PullToRefresh isFetching={refreshing} onRefresh={() => load(true)}>
         {isAdmin && <NewsForm onAdded={() => load(true)} />}
 

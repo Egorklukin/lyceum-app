@@ -9,6 +9,8 @@ import { ProtectedRoute } from "./utils/ProtectedRoute.tsx";
 import { AuthForm } from "./components/AuthForm.tsx";
 import { WinterProvider } from "./WinterContext.tsx";
 import { Snowfall } from "./components/Snowfall.tsx";
+import { OfflineProvider } from "./OfflineContext.tsx";
+import { OfflineOverlay } from "./OfflineOverlay.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -18,30 +20,33 @@ createRoot(document.getElementById("root")!).render(
           <HashRouter>
             <AuthProvider>
               <WinterProvider>
-                <Snowfall />
-                <Routes>
-                  {/* публичный маршрут — виден без авторизации */}
-                  <Route path="/login" element={<AuthForm />} />
-                  {/* защита вешается на все остальные пути */}
+                <OfflineProvider>
+                  <OfflineOverlay />
+                  <Snowfall />
+                  <Routes>
+                    {/* публичный маршрут — виден без авторизации */}
+                    <Route path="/login" element={<AuthForm />} />
+                    {/* защита вешается на все остальные пути */}
 
-                  <Route
-                    path="*"
-                    element={
-                      <ProtectedRoute>
-                        <Routes>
-                          <Route path="/schedule" element={<App />} />
-                          <Route path="/news" element={<App />} />
-                          <Route path="/news/detail" element={<App />} />
-                          <Route path="/profile" element={<App />} />
-                          <Route
-                            path="/"
-                            element={<Navigate to="/schedule" replace />}
-                          />
-                        </Routes>
-                      </ProtectedRoute>
-                    }
-                  />
-                </Routes>
+                    <Route
+                      path="*"
+                      element={
+                        <ProtectedRoute>
+                          <Routes>
+                            <Route path="/schedule" element={<App />} />
+                            <Route path="/news" element={<App />} />
+                            <Route path="/news/detail" element={<App />} />
+                            <Route path="/profile" element={<App />} />
+                            <Route
+                              path="/"
+                              element={<Navigate to="/schedule" replace />}
+                            />
+                          </Routes>
+                        </ProtectedRoute>
+                      }
+                    />
+                  </Routes>
+                </OfflineProvider>
               </WinterProvider>
             </AuthProvider>
           </HashRouter>

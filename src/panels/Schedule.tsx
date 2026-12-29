@@ -10,7 +10,10 @@ import {
   Button,
   ButtonGroup,
 } from "@vkontakte/vkui";
-import { Icon56ClockCircleDashedOutline } from "@vkontakte/icons";
+import {
+  Icon56ClockCircleDashedOutline,
+  Icon56GhostOutline,
+} from "@vkontakte/icons";
 import { Preferences } from "@capacitor/preferences";
 import { authFetch, useAuth } from "../utils/auth";
 import {
@@ -161,15 +164,11 @@ function applyChanges(
 ): ClassSchedule {
   if (!changes) return base;
 
-  // Проверяем наличие needs_fix в изменениях
-  const needsFix = changes.data.some((d) => d.needs_fix === true);
-
   const chByDay = new Map(changes.data.map((d) => [d.day, d]));
   const cls = base.class;
 
   return {
     ...base,
-    needsFix,
     data: base.data.map((day) => {
       const chDay = chByDay.get(day.day);
       if (!chDay) return day;
@@ -178,6 +177,7 @@ function applyChanges(
 
       return {
         ...day,
+        needs_fix: chDay.needs_fix, // ← сохраняем для конкретного дня
         day_data: day.day_data.map((slot) => {
           const ch = chByNum.get(slot.number);
           if (!ch || ch.display === slot.display) return slot;
@@ -190,6 +190,8 @@ function applyChanges(
             oldDisplay: slot.display,
             changed: true,
             split: ch.split ?? slot.split,
+            manual: ch.manual,
+            note: ch.note,
             teacher: isNew
               ? matchTeachers(teachers, ch.display, cls, day.day, slot.number)
               : "",
@@ -301,10 +303,12 @@ export function Schedule({ id }: { id: string }) {
 
   const daySchedule = useMemo(() => {
     if (!data || !selectedDayName) return null;
+    const day = data.data.find((d) => d.day === selectedDayName);
+    if (!day) return null;
     return {
       class: data.class,
-      data: [data.data.find((d) => d.day === selectedDayName)!],
-      needsFix: data.needsFix,
+      data: [day],
+      needsFix: day.needs_fix, // ← уровень дня, не класса
     };
   }, [data, selectedDayName]);
 
@@ -388,9 +392,21 @@ export function Schedule({ id }: { id: string }) {
 
               if (!dayData || dayIsEmpty(dayData)) {
                 return (
-                  <Placeholder title="Уроков нет">
-                    В этот день занятий не запланировано
-                  </Placeholder>
+                  <Placeholder.Container>
+                    <Placeholder.Icon>
+                      <Icon56GhostOutline />
+                    </Placeholder.Icon>
+                    <Placeholder.Title>Уроков нет</Placeholder.Title>
+                    <Placeholder.Description>
+                      В этот день уроков нет. Если это не так - сообщите в форме
+                      ниже.
+                    </Placeholder.Description>
+                    <Placeholder.Actions>
+                      <Button size="m" mode="tertiary">
+                        Сообщить об ошибке
+                      </Button>
+                    </Placeholder.Actions>
+                  </Placeholder.Container>
                 );
               }
               return <DayLessons schedule={[daySchedule!]} />;

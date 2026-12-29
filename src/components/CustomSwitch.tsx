@@ -1,4 +1,3 @@
-import React from "react";
 import { Icon16Snowflake } from "@vkontakte/icons";
 import "./CustomSwitch.css";
 

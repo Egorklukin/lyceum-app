@@ -1,7 +1,7 @@
 import { Group, Header, Placeholder } from "@vkontakte/vkui";
 import { CardLesson } from "./CardLesson";
 
-type Subgroup = {
+export type Subgroup = {
   mark: string;
   lesson: string;
   room: string;
@@ -15,6 +15,8 @@ type Slot = {
   groups?: Subgroup[];
   changed?: boolean;
   oldDisplay?: string;
+  manual?: boolean;
+  note?: string;
 };
 export type DayEntry = {
   day: string;
@@ -129,7 +131,6 @@ export function DayLessons({ schedule }: { schedule: ClassSchedule[] }) {
                   const cards = slotToCards(l);
                   const isSplit = cards.length > 1;
 
-                  // Передаём oldRoom только если кабинет реально изменился
                   const roomChanged = oldRoom !== newRoom;
 
                   return (
@@ -140,6 +141,8 @@ export function DayLessons({ schedule }: { schedule: ClassSchedule[] }) {
                       changed
                       oldLine={oldSubject}
                       oldRoom={roomChanged ? oldRoom : undefined}
+                      manual={l.manual} // ← добавили
+                      note={l.note} // ← добавили
                       subgroups={
                         isSplit
                           ? cards.map((c, i) => ({
@@ -165,6 +168,7 @@ export function DayLessons({ schedule }: { schedule: ClassSchedule[] }) {
                       subgroups={l.groups.map((g, i) => ({
                         label: `${i + 1} подгруппа`,
                         subject: g.lesson,
+
                         teacher: g.teacher ?? "",
                         room: g.room,
                       }))}

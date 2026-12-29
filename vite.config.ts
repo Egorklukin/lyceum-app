@@ -9,7 +9,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "http://localhost:8000",
+        target: "http://192.168.3.9:8000",
         rewrite: (p) => p.replace(/^\/api/, ""),
         changeOrigin: true,
       },

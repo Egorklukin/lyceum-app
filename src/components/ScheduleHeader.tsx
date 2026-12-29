@@ -3,7 +3,6 @@ import {
   Icon20ArrowLeftOutline,
   Icon20ArrowRightOutline,
   Icon20GearOutline,
-  Icon24ArrowLeftOutline,
 } from "@vkontakte/icons";
 import "./SheduleHeader.css";
 import {
