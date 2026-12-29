@@ -58,3 +58,32 @@
   width: 12px;
   height: 12px;
 }
+
+/* карточка с изменением — акцентная рамка */
+.lesson-card--changed {
+  box-shadow:
+    0 0 0 1.5px var(--vkui--color_background_accent, #3f8ae0),
+    0 1px 4px rgba(0, 0, 0, 0.06);
+}
+.lesson-card--changed::before {
+  background: var(--vkui--color_background_warning, #f5a623);
+}
+
+/* зачёркнутая старая строка */
+.lesson-card__old {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--vkui--color_text_tertiary, #99a5b3);
+}
+.lesson-card__old-subject {
+  text-decoration: line-through;
+  text-decoration-color: var(--vkui--color_text_negative, #e64646);
+}
+.lesson-card__old-room {
+  text-decoration: line-through;
+  text-decoration-color: var(--vkui--color_text_negative, #e64646);
+  font-size: 13px;
+}

@@ -13,12 +13,20 @@ type Slot = {
   split?: boolean;
   teacher?: string;
   groups?: Subgroup[];
+  changed?: boolean;
+  oldDisplay?: string;
 };
-export type ClassSchedule = {
-  class: string;
-  data: { day: string; day_data: Slot[] }[];
+export type DayEntry = {
+  day: string;
+  day_data: Slot[];
+  needs_fix?: boolean;
 };
 
+export type ClassSchedule = {
+  class: string;
+  data: DayEntry[];
+  needsFix?: boolean;
+};
 const DAY_ORDER = [
   "Понедельник",
   "Вторник",
@@ -34,11 +42,16 @@ type Card = {
   room: string;
 };
 
-// разбор display: "Алгебра — каб. 301" -> ["Алгебра", "301"]
 const parseDisplay = (display: string): [string, string] => {
+  // убираем суффикс « (изм.)», который добавляет сервер
+  const clean = (s: string) => s.replace(/\s*\(изм\.\)/g, "");
+
   const idx = display.indexOf(" — каб. ");
-  if (idx === -1) return [display, ""];
-  return [display.slice(0, idx), display.slice(idx + " — каб. ".length)];
+  if (idx === -1) return [clean(display), ""];
+  return [
+    clean(display.slice(0, idx)),
+    clean(display.slice(idx + " — каб. ".length)),
+  ];
 };
 
 const cleanParts = (s: string) =>
@@ -47,7 +60,6 @@ const cleanParts = (s: string) =>
     .map((p) => p.trim())
     .filter(Boolean);
 
-// разложение слота на карточки: 1 — целый урок, 2+ — подгруппы
 function slotToCards(slot: Slot): Card[] {
   const [subjectRaw, roomRaw] = parseDisplay(slot.display);
   const subjects = cleanParts(subjectRaw);
@@ -109,6 +121,41 @@ export function DayLessons({ schedule }: { schedule: ClassSchedule[] }) {
               }
             >
               {lessons.map((l) => {
+                // изменённый слот: одна карточка с зачёркнутым старым значением
+                // В DayLessons, в блоке изменённого слота:
+                if (l.changed && l.oldDisplay) {
+                  const [oldSubject, oldRoom] = parseDisplay(l.oldDisplay);
+                  const [, newRoom] = parseDisplay(l.display);
+                  const cards = slotToCards(l);
+                  const isSplit = cards.length > 1;
+
+                  // Передаём oldRoom только если кабинет реально изменился
+                  const roomChanged = oldRoom !== newRoom;
+
+                  return (
+                    <CardLesson
+                      key={l.number}
+                      day={day.day}
+                      number={l.number}
+                      changed
+                      oldLine={oldSubject}
+                      oldRoom={roomChanged ? oldRoom : undefined}
+                      subgroups={
+                        isSplit
+                          ? cards.map((c, i) => ({
+                              label: `${i + 1} подгруппа`,
+                              subject: c.subject,
+                              teacher: c.teacher,
+                              room: c.room,
+                            }))
+                          : undefined
+                      }
+                      subject={!isSplit ? cards[0].subject : undefined}
+                      teacher={!isSplit ? cards[0].teacher : undefined}
+                      room={!isSplit ? cards[0].room : undefined}
+                    />
+                  );
+                }
                 if (l.split && l.groups) {
                   return (
                     <CardLesson

@@ -6,6 +6,7 @@
   overflow: hidden;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
+
 .lesson-card::before {
   content: "";
   position: absolute;
@@ -16,26 +17,59 @@
   border-radius: 2px;
   background: #3f8ae0;
 }
+
 .lesson-card__body {
   padding: 14px 16px 14px 26px;
 }
+
 .lesson-card__top {
   display: flex;
   justify-content: space-between;
   color: #818c99;
   font-size: 14px;
 }
+
 .lesson-card__subject {
   font-size: 21px;
   font-weight: 600;
   margin-top: 4px;
   color: #000;
 }
+
+/* Изменённый subject: старое → новое */
+.lesson-card__subject-changed {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lesson-card__old-text {
+  text-decoration: line-through;
+  text-decoration-color: var(--vkui--color_text_negative, #e64646);
+  color: var(--vkui--color_text_tertiary, #99a5b3);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.lesson-card__arrow {
+  color: var(--vkui--color_text_secondary, #818c99);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.lesson-card__new-text {
+  color: #000;
+  font-size: 21px;
+  font-weight: 600;
+}
+
 .lesson-card__teacher {
   color: #818c99;
   font-size: 15px;
   margin-top: 2px;
 }
+
 .lesson-card__room {
   display: inline-flex;
   align-items: center;
@@ -48,19 +82,40 @@
   font-weight: 500;
   color: #2c2d2e;
 }
+
+/* Изменённый room: старое → новое */
+.lesson-card__room-changed {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  background: #f2f3f5;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2c2d2e;
+}
+
 .lesson-card__groups {
   display: flex;
   flex-direction: column;
 }
+
 .lesson-card__group + .lesson-card__group {
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--vkui--color_separator_primary, #e7e8ea);
 }
+
 .lesson-card__badge {
   font-size: 13px;
   font-weight: 400;
   color: var(--vkui--color_text_secondary, #818c99);
   margin-left: 8px;
   white-space: nowrap;
+}
+
+.lesson-card--changed::before {
+  background: var(--vkui--color_background_warning, #ffff00);
 }

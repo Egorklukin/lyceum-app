@@ -3,7 +3,7 @@ import { bellFor, bellParts } from "../utils/bells";
 import "./CardLesson.css";
 
 export type SubgroupCard = {
-  label: string; // "1 подгруппа"
+  label: string;
   subject: string;
   teacher: string;
   room: string;
@@ -16,15 +16,19 @@ export function CardLesson({
   teacher,
   room,
   subgroups,
+  changed,
+  oldLine,
+  oldRoom,
 }: {
   day: string;
   number: number;
-  // целый урок
   subject?: string;
   teacher?: string;
   room?: string;
-  // или список подгрупп в одной карточке
   subgroups?: SubgroupCard[];
+  changed?: boolean;
+  oldLine?: string;
+  oldRoom?: string;
 }) {
   const bell = bellParts(bellFor(day, number));
 
@@ -36,8 +40,37 @@ export function CardLesson({
       </span>
     ) : null;
 
+  // Рендер subject с учётом изменений: ~~старое~~ → новое
+  const renderSubject = () => {
+    if (!changed || !oldLine) return subject;
+
+    return (
+      <span className="lesson-card__subject-changed">
+        <span className="lesson-card__old-text">{oldLine}</span>
+        <span className="lesson-card__arrow">→</span>
+        <span className="lesson-card__new-text">{subject}</span>
+      </span>
+    );
+  };
+
+  // Рендер room с учётом изменений
+  const renderRoomChanged = () => {
+    // Если oldRoom не передан — значит кабинет не изменился, рендерим как обычно
+    if (!changed || !oldRoom || oldRoom === "-") return renderRoom(room ?? "");
+    if (!room || room === "-") return renderRoom(room ?? "");
+
+    return (
+      <span className="lesson-card__room-changed">
+        <Icon20PlaceOutline width={18} height={18} />
+        <span className="lesson-card__old-text">{oldRoom}</span>
+        <span className="lesson-card__arrow">→</span>
+        <span className="lesson-card__new-text">{room}</span>
+      </span>
+    );
+  };
+
   return (
-    <div className="lesson-card">
+    <div className={"lesson-card" + (changed ? " lesson-card--changed" : "")}>
       <div className="lesson-card__body">
         <div className="lesson-card__top">
           <span>{bell ? `${bell.start} — ${bell.end}` : `Урок ${number}`}</span>
@@ -61,11 +94,11 @@ export function CardLesson({
           </div>
         ) : (
           <>
-            <div className="lesson-card__subject">{subject}</div>
+            <div className="lesson-card__subject">{renderSubject()}</div>
             {teacher && teacher !== "-" && (
               <div className="lesson-card__teacher">{teacher}</div>
             )}
-            {renderRoom(room ?? "")}
+            {renderRoomChanged()}
           </>
         )}
       </div>

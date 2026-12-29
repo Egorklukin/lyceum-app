@@ -1,0 +1,116 @@
+.cal {
+  padding: 12px 16px 8px;
+}
+
+.cal__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.cal__month {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--vkui--color_text_primary);
+}
+
+.cal__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cal__today {
+  border: none;
+  cursor: pointer;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--vkui--color_background_secondary);
+  color: var(--vkui--color_text_secondary);
+  transition: background 0.15s;
+}
+.cal__today:active {
+  transform: scale(0.96);
+}
+
+.cal__nav {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vkui--color_background_secondary);
+  color: var(--vkui--color_text_primary);
+}
+.cal__nav:active {
+  transform: scale(0.92);
+}
+
+.cal__row {
+  display: flex;
+  gap: 8px;
+}
+
+.cal__day {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 0 12px;
+  border: none;
+  border-radius: 28px; /* stadium-форма, как на референсе */
+  cursor: pointer;
+  background: var(--vkui--color_background_secondary);
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+.cal__day-wd {
+  font-size: 13px;
+  color: var(--vkui--color_text_secondary);
+}
+
+.cal__day-num {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--vkui--color_text_primary);
+}
+
+/* Точка-индикатор (как на референсе под числом) */
+.cal__day-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: transparent;
+}
+.cal__day--today .cal__day-dot {
+  background: var(--vkui--color_text_tertiary);
+}
+
+/* Выбранный день */
+.cal__day--selected {
+  background: var(--vkui--color_background_accent);
+  transform: scaleY(1.08);
+}
+.cal__day--selected .cal__day-wd,
+.cal__day--selected .cal__day-num {
+  color: var(--vkui--color_text_contrast);
+}
+.cal__day--selected .cal__day-dot {
+  background: var(--vkui--color_text_contrast);
+}
+
+/* Воскресенье — не кликается */
+.cal__day--off {
+  opacity: 0.35;
+  cursor: default;
+}
